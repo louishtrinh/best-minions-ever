@@ -16,7 +16,7 @@ AgentSmokeTest was only where it was tested.
 
 ## New project
 
-1. `git pull` in your local Coconut-Team folder, to get the latest package.
+1. `git pull` in your local best-minions-ever folder, to get the latest package.
 2. Copy this whole **`Deployment Package`** folder into the new project's folder.
 3. Double-click `Deployment Package\setup.bat` and press **Enter**
    (Enter = the project folder the package sits in). It copies `CLAUDE.md`,

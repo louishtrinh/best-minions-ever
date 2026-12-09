@@ -34,7 +34,7 @@ agents to exist in your first message.
 At claude.ai/code, open the environment dialog and put this in **Setup script**:
 
 ```bash
-claude plugin marketplace add louishtrinh/Coconut-Team
+claude plugin marketplace add louishtrinh/best-minions-ever
 claude plugin install coconut-team@coconut
 claude plugin install modern-web-guidance@coconut
 ```
@@ -70,7 +70,7 @@ setup: no script file, nothing else to add.
         "hooks": [
           {
             "type": "command",
-            "command": "[ \"${CLAUDE_CODE_REMOTE:-}\" = true ] || exit 0; L=$(claude plugin list 2>/dev/null); echo \"$L\" | grep -q coconut-team@coconut && echo \"$L\" | grep -q modern-web-guidance@coconut && exit 0; { claude plugin marketplace add louishtrinh/Coconut-Team; claude plugin marketplace update coconut; claude plugin install coconut-team@coconut; claude plugin install modern-web-guidance@coconut; } >/dev/null 2>&1; exit 0",
+            "command": "[ \"${CLAUDE_CODE_REMOTE:-}\" = true ] || exit 0; L=$(claude plugin list 2>/dev/null); echo \"$L\" | grep -q coconut-team@coconut && echo \"$L\" | grep -q modern-web-guidance@coconut && exit 0; { claude plugin marketplace add louishtrinh/best-minions-ever; claude plugin marketplace update coconut; claude plugin install coconut-team@coconut; claude plugin install modern-web-guidance@coconut; } >/dev/null 2>&1; exit 0",
             "timeout": 120
           }
         ]
@@ -96,7 +96,7 @@ copy from.
 ### 4. Your own machine — install once
 
 ```
-/plugin marketplace add louishtrinh/Coconut-Team
+/plugin marketplace add louishtrinh/best-minions-ever
 /plugin install coconut-team@coconut
 /plugin install modern-web-guidance@coconut
 ```
@@ -117,7 +117,7 @@ install the plugin — pair it with setup 1, 2 or 3 above.
 {
   "extraKnownMarketplaces": {
     "coconut": {
-      "source": { "source": "github", "repo": "louishtrinh/Coconut-Team" }
+      "source": { "source": "github", "repo": "louishtrinh/best-minions-ever" }
     }
   },
   "enabledPlugins": {
@@ -139,7 +139,7 @@ folder. In an untrusted folder it is ignored with no message.
 The `github` source takes a `ref` (branch or tag):
 
 ```json
-"source": { "source": "github", "repo": "louishtrinh/Coconut-Team", "ref": "v0.1.0" }
+"source": { "source": "github", "repo": "louishtrinh/best-minions-ever", "ref": "v0.1.0" }
 ```
 
 Without a `ref` a project tracks the default branch, so an unfinished edit

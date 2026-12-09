@@ -14,7 +14,7 @@
 set -euo pipefail
 
 RULES_VERSION="v0.2.0"
-MARKET="louishtrinh/Coconut-Team"
+MARKET="louishtrinh/best-minions-ever"
 KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 TARGET="${1:-}"
