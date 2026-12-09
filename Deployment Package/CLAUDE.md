@@ -1,4 +1,4 @@
-<!-- coconut-rules v0.4.0 -->
+<!-- coconut-rules v0.5.0 -->
 # CLAUDE.md
 
 Rules for every session and agent in this project. They lean cautious; for trivial tasks, use judgment.
@@ -107,7 +107,9 @@ After every coding session, list anything added, removed or modified that was no
 
 Every question you need answered goes in one block at the bottom, after the report of what you did. Not scattered through the middle, not buried inside a paragraph explaining something else.
 
+- **Never put a question in the middle of a long reply.** It gets lost, it is read out of order, and it interrupts the report it is sitting inside. Every one of them waits for the block at the bottom, however urgent it feels while writing.
 - Number them, so an answer can be "1 yes, 2 later" without quoting anything.
+- **Each question carries enough context to be answered where it sits.** Name the thing it is about, say what Ly found and what each answer would lead to. Big Coconut should never have to scroll back up, open a file, or reply "which one do you mean?" A question that only makes sense next to something five messages ago is not finished.
 - Ask only what actually changes what you do next. If a sensible default exists, take it, say you took it, and do not ask.
 - If there are no questions, do not invent any. A reply with nothing to decide should end with nothing to decide.
 
@@ -119,15 +121,18 @@ Subagents follow this in their own reports, and the main session consolidates: w
 
 Every official design gets a design doc in `docs/design/`: each feature explained, with a pointer to the portion of code where that feature lives. That helps enormously with maintenance later.
 
-**Bob owns `docs/design/`.** He writes it and he revises it. Keep it proportional: about 150 lines for a small program. Revise with edits, not full rewrites. Daisuki-chan and Hiram read it and never edit it — a gap they find goes back to Bob as a finding, not as a patch. When a feature ships, the code pointer is updated in the same change, not "later".
+**Bob and Ly both own `docs/design/`.** Bob writes and revises it while he is on the job; when he is not running, Ly keeps it current, because documentation that only exists when one agent is active is documentation that rots. Keep it proportional: about 150 lines for a small program. Revise with edits, not full rewrites. Daisuki-chan and Hiram read it and never edit it — a gap they find goes back to Bob, or to Ly if Bob is not running, as a finding rather than a patch. When a feature ships, the code pointer is updated in the same change, not "later".
 
 Bob's lane is `docs/design/`, not all of `docs/`. `docs/USING-THE-TEAM.md` is Big Coconut's operating guide — how to set the team up and talk to it — and belongs to nobody on the team (rule 14). It is updated when the setup actually changes, in the same change, the way a code pointer is.
 
-## 11. Setup and launch
+## 11. Setup
 
-- **`setup.bat`** (in the `Deployment Package` folder copied into each project; Enter = the folder the package sits in) creates the project skeleton, copies `CLAUDE.md`, `Launch.bat` and `release.bat` up, and installs Python 3.11.9 (official Windows embeddable build, Big Coconut's template) into `python\` (gitignored). Any third-party dependency is installed into `python\` here too.
+Setting a project up and starting it. Publishing it is rule 18; putting it on
+a PC is rule 19.
+
+- **`setup.bat`** (in the `Deployment Package` folder copied into each project; Enter = the folder the package sits in) creates the project skeleton, copies the package's files up to the project root, and installs Python 3.11.9 (official Windows embeddable build, Big Coconut's template) into `python\` (gitignored). Any third-party dependency is installed into `python\` here too.
 - **The entry point is always `src/main.py`** at the repo root, next to `Launch.bat`.
-- **`Launch.bat`** runs `src\main.py` next to itself with `python\python.exe`, falling back to `py`, then `python`. Only if that file is missing does it ask for a location (Enter = its own folder) and save it to `launch.cfg` (gitignored); delete it to be asked again. On a deployed PC, `deploy.bat` writes `launch.cfg` (rule 19).
+- **`Launch.bat`** runs `src\main.py` next to itself with `python\python.exe`, falling back to `py`, then `python`. Only if that file is missing does it ask for a location (Enter = its own folder) and save it to `launch.cfg` (gitignored); delete it to be asked again.
 - `setup.sh` is the Linux/macOS equivalent for cloud sessions (project skeleton only, no embedded Python).
 - Scripts in the package are shared by every app: no app names in them.
 
