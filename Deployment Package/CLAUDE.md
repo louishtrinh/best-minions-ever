@@ -1,4 +1,4 @@
-<!-- coconut-rules v0.7.0 -->
+<!-- coconut-rules v0.8.0 -->
 # CLAUDE.md
 
 Rules for every session and agent in this project. They lean cautious; for trivial tasks, use judgment.
@@ -135,7 +135,13 @@ Subagents follow this in their own reports, and the main session consolidates: w
 
 Every official design gets a design doc in `docs/design/`.
 
-**It opens with the pillars.** The handful of things the program stands for, stated plainly, in the order they win when two of them pull against each other. Everything after that is checked against them: a feature that breaks a pillar is a design question for Big Coconut, not an implementation detail for whoever noticed. Pillars are added and revised like any other decision, and the reason each one exists is written next to it — a pillar nobody can justify is a habit, not a value.
+**It opens with the pillars.** The few things the program stands for, in the order they win when two of them pull against each other. Everything after that is checked against them: a feature that breaks a pillar is a design question for Big Coconut, not an implementation detail for whoever noticed.
+
+**A pillar is laid down one at a time, by Big Coconut, after real discussion.** No agent invents a set of them, and no agent adds one on its own. A list produced in one pass is not a set of pillars — it is good practice with a promotion, and the difference matters, because a pillar is supposed to say no to things the program would otherwise do. If it forbids nothing, it is not one.
+
+**Good practice is not a pillar.** "Write tests", "do not repeat yourself", "keep the risk small" are how any competent program is built; they belong in this file or in the doc's engineering notes. A pillar is a conviction about *this* program that another sensible team could reasonably disagree with. The reason each one exists is written next to it, along with what it costs and what it rules out — a pillar with no cost is a slogan.
+
+A project with one pillar and a real argument behind it is further along than one with seven written in an afternoon.
 
 **Then each feature**, explained, with a pointer to the portion of code where it lives, and the reasoning behind it: what else was considered, what was measured, what was rejected and why. The decisions are the part worth keeping. Anyone can read the code to see what it does; only the doc says why it is not something else.
 
