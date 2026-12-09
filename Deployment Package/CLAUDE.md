@@ -1,4 +1,4 @@
-<!-- coconut-rules v0.6.0 -->
+<!-- coconut-rules v0.7.0 -->
 # CLAUDE.md
 
 Rules for every session and agent in this project. They lean cautious; for trivial tasks, use judgment.
@@ -133,9 +133,15 @@ Subagents follow this in their own reports, and the main session consolidates: w
 
 ## 10. Documentation and sources
 
-Every official design gets a design doc in `docs/design/`: each feature explained, with a pointer to the portion of code where that feature lives. That helps enormously with maintenance later.
+Every official design gets a design doc in `docs/design/`.
 
-**Bob and Ly both own `docs/design/`.** Bob writes and revises it while he is on the job; when he is not running, Ly keeps it current, because documentation that only exists while one agent is active is documentation that rots. Keep it proportional: about 150 lines for a small program. Revise with edits, not full rewrites. Daisuki-chan and Hiram read it and never edit it — a gap they find goes back to Bob, or to Ly if Bob is not running, as a finding rather than a patch. When a feature ships, the code pointer is updated in the same change, not "later".
+**It opens with the pillars.** The handful of things the program stands for, stated plainly, in the order they win when two of them pull against each other. Everything after that is checked against them: a feature that breaks a pillar is a design question for Big Coconut, not an implementation detail for whoever noticed. Pillars are added and revised like any other decision, and the reason each one exists is written next to it — a pillar nobody can justify is a habit, not a value.
+
+**Then each feature**, explained, with a pointer to the portion of code where it lives, and the reasoning behind it: what else was considered, what was measured, what was rejected and why. The decisions are the part worth keeping. Anyone can read the code to see what it does; only the doc says why it is not something else.
+
+**Write as much as the thing needs.** There is no length limit and short is not a virtue here — a doc that leaves out the reasoning has saved nobody anything. Revise with edits, not full rewrites, so the history of a decision stays readable.
+
+**Bob and Ly both own `docs/design/`.** Bob writes and revises it while he is on the job; when he is not running, Ly keeps it current, because documentation that only exists while one agent is active is documentation that rots. Daisuki-chan and Hiram read it and never edit it — a gap they find goes back to Bob, or to Ly if Bob is not running, as a finding rather than a patch. When a feature ships, the code pointer is updated in the same change, not "later".
 
 **Work from primary sources, and write down which one.** Where the program depends on a format, a protocol or somebody else's rules, each claim traces to the published document with its page or section, recorded in the project. An inference that could not be checked is labelled as one. Never learn a specification by examining, decompiling or copying a competitor's program.
 
