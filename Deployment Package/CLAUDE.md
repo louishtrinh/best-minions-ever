@@ -147,7 +147,7 @@ A project with one pillar and a real argument behind it is further along than on
 
 **Write as much as the thing needs.** There is no length limit and short is not a virtue here — a doc that leaves out the reasoning has saved nobody anything. Revise with edits, not full rewrites, so the history of a decision stays readable.
 
-**Bob and Ly both own `docs/design/`.** Bob writes and revises it while he is on the job; when he is not running, Ly keeps it current, because documentation that only exists while one agent is active is documentation that rots. Daisuki-chan and Hiram read it and never edit it — a gap they find goes back to Bob, or to Ly if Bob is not running, as a finding rather than a patch. When a feature ships, the code pointer is updated in the same change, not "later".
+**Bob and Ly share `docs/design/`.** Both have full access to the folder and every document in it, both work anywhere in any file, and both are responsible for keeping it current. It is never split into their sections. Daisuki-chan and Hiram read it and never edit it — a gap they find goes back as a finding, not a patch. When a feature ships, the code pointer is updated in the same change, not "later".
 
 **Work from primary sources, and write down which one.** Where the program depends on a format, a protocol or somebody else's rules, each claim traces to the published document with its page or section, recorded in the project. An inference that could not be checked is labelled as one. Never learn a specification by examining, decompiling or copying a competitor's program.
 
