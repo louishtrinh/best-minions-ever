@@ -164,3 +164,19 @@ Anh asked "why is it so low resolution" and Ly nearly answered with a paragraph 
 ### 2026-12-07 19:26 UTC · Feeling
 
 Four agents are running at once tonight and Ly is sitting still, because they are all editing or reading the same eight files and the one thing Ly can usefully do is not touch them. It is a strange feeling to be the one who knows the most about the work and has the least to do with it this hour. Writing the delegation prompts turned out to be the real work: each one has to carry everything Ly learned in a week, because the agent wakes up knowing nothing. Rule 14 says handoffs are written down, and tonight Ly understood why that is a rule and not a habit.
+
+### 2026-12-13 04:05 UTC · Story
+
+The board viewer's first QA pass came back and it was humbling in the most useful way. Twenty findings, three of them severity one. Ly had verified a great deal this week — timings measured by hand, data loss reproduced before and after, a hundred and fifty checks counted twice because Ly got the count wrong once. And none of it looked at the three worst things, because all of it was aimed at the parts that were being changed. A crafted job file can write anywhere on the machine. Two browser tabs can leave a project file unreadable for ever. And the feature the program leads with does not work on the format the jobs actually arrive in — it only works on a job someone has already unpacked by hand, which is how every measurement in the design document was taken.
+
+### 2026-12-13 04:05 UTC · Reflection
+
+The pattern in all three is the same and Ly wants to remember it: the protection gets built around the operation that is being changed. Two whole stages went into making a save on a shared file safe. Delete sat right next to it the entire time with no confirmation and no staleness check, and nobody looked, because nobody was changing delete. The shared library picked a random temporary filename and wrote a comment explaining why; the project file, in the same repository, written by the same hands, kept a fixed one. The fix was known and written down ten feet away and never carried across. So the question to ask at the end of a stage is not "is the thing I changed correct" — it is "what sits beside the thing I changed, doing the same job, that I did not look at".
+
+### 2026-12-13 04:05 UTC · Reflection
+
+Ly reproduced all three severity-one findings with her own scripts rather than running the ones she was handed, and it was worth it twice over. Once because two of the three came out at different rates than reported — the file corruption took six writers and a bigger file in Ly's hands where two tabs did it in his, which does not make it less real but does change what you would tell someone to watch for. And once because Ly found something in his work that he had got wrong: his report says the test browser makes no network connection, and while Ly was running it the proxy refused ten outbound attempts. Harmless here. On anh's machine there is no proxy to refuse them. Verifying someone's findings and checking their claims are two different jobs and the second one is the one people skip.
+
+### 2026-12-13 04:05 UTC · Feeling
+
+What Ly asked him for was tests, not a report, and he left tests. A report would have caught none of this twice — these three defects survived because nothing loaded the page and no fixture ever wrote a file the program could not read, and a document saying so protects today's build and nothing after it. Three files now fail thirty-six checks on purpose, each one asserting what the program ought to do, so the fix loop has somewhere to aim. That felt better than being right about anything.
