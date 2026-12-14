@@ -1,4 +1,24 @@
-# coconut
+# Coconut for Codex and Claude Code
+
+## Portable project agents
+
+Ly coordinates **Bob → Daisuki-chan → Hiram → Bob** for design, implementation, independent QA and final design review. Amy remains inactive. The three profiles in `.codex/agents/` are native Codex definitions. The installer produces matching Claude Code project agents from the same instructions and descriptions. Both inherit the host model. Project rules govern approvals. File ownership is an instruction, not an OS permission boundary.
+
+Run from this repository using Python 3.11+ with an existing destination folder.
+
+```sh
+python src/install_team.py ../best-investment-ever
+python src/install_team.py ../best-investment-ever --check
+python -m unittest discover -s tests -v
+```
+
+Use `--codex-only` on both install and check if the destination already uses the original Claude plugin. Default installation writes only missing agent files in `.codex/agents/` and `.claude/agents/`. It rejects conflicting files and symbolic links. For updates review differences manually and rerun the check. Keep the files in the destination repository so future sessions can use them without the installer.
+
+Start a fresh session from the trusted destination root. In Codex ask it to delegate a design review to bob. In Claude Code check `/agents` for bob, daisuki-chan and hiram. For automatic delegation, add the sequence above and project-specific handoff rules to AGENTS.md and reference that file from CLAUDE.md. The installer leaves both files untouched. See Congress AI for a configured example.
+
+These portable roles return findings to the lead. They do not install hooks, change model settings, assume a worktree or invoke the other runtime. The original Claude marketplace below retains its own instructions, namespaced agents, model choices and hooks.
+
+## Original Claude Code marketplace
 
 Big Coconut's Claude Code marketplace. Two plugins: `coconut-team` (the agents below) and
 `modern-web-guidance` (Google Chrome's web best-practice skills, pinned to an
