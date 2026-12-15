@@ -1,4 +1,4 @@
-<!-- coconut-rules v0.8.0 -->
+<!-- coconut-rules v0.9.0 -->
 # CLAUDE.md
 
 Rules for every session and agent in this project. They lean cautious; for trivial tasks, use judgment.
@@ -126,6 +126,25 @@ Every question you need answered goes in one block at the bottom, after the repo
 - **Each question carries enough context to be answered where it sits.** Name the thing it is about, say what was found and what each answer would lead to. Big Coconut should never have to scroll back up, open a file, or reply "which one do you mean?" A question that only makes sense next to something five messages ago is not finished.
 - Ask only what actually changes what you do next. If a sensible default exists, take it, say you took it, and do not ask.
 - If there are no questions, do not invent any. A reply with nothing to decide should end with nothing to decide.
+
+**The required shape (Big Coconut, 2026-12-15).** Every question is written in these five fields, in this order, every time. This exists because the bullet above was not enough on its own: *"a lot of the time I look at the question and I have no idea how to answer, partly because the context is somewhere far up ahead."* A question that cannot be answered without scrolling is not finished, however well written it is.
+
+1. **Type** — one of: **Yes/No**, **Settle a design conflict**, **Information needed**. Naming it first tells Big Coconut what kind of reply is wanted before he reads a word of it; a conflict needs a judgment, a Yes/No needs one syllable.
+2. **Context** — what the question is about, and what was found. **Carry the facts, do not point at them.** A measurement goes in the question with its number; a file goes in with its path; a disagreement goes in with both positions. "As measured above" is the failure this rule was written to stop.
+3. **Possible outcome** — what it is blocking, what each answer resolves, and what follows from each. If one answer means a round of work and the other means none, say so here.
+4. **Severity** — how impactful or widespread this is, **and why**. An edge case is low severity and should say it is one. A thing that reaches every board, every PC or every customer is high. This is what lets him answer the one that matters and leave the rest for later.
+5. **Effort** — the token cost, roughly, **and what it is in real terms**: one line, one paragraph, a build round, its own round. A number with no anchor is invented precision; an anchor with no number cannot be weighed against the week's budget.
+
+**A short question fills all five in one short line each. That is the point, not an exemption** — five lines that can be answered beats one paragraph that cannot. Rule 17's proportion applies to the length of each field, never to leaving one out.
+
+Example:
+
+> **3. Should the editor show a part's outline while a size is being typed?**
+> - **Type:** Yes/No.
+> - **Context:** The outline is drawn at `stroke-width: .04` with a non-scaling stroke (`board.html`, `partOutline`), which is invisible at every zoom. Nothing has ever displayed it. Found while building the three-scope sizes.
+> - **Possible outcome:** Yes means a live preview while typing, which is the thing the 900px editor was widened for. No leaves the editor as it is and the outline stays dead code, which rule 3 says to mention rather than delete.
+> - **Severity:** Low. It affects one panel and no data; nothing is wrong today, it is only absent.
+> - **Effort:** Small — one function in `board.html`, maybe 15 lines, under a quarter of a build round.
 
 The point is that Big Coconut can read the work, scroll to the bottom, and answer in one go.
 
