@@ -1,4 +1,4 @@
-<!-- coconut-rules v0.9.0 -->
+<!-- coconut-rules v0.10.0 -->
 # CLAUDE.md
 
 Rules for every session and agent in this project. They lean cautious; for trivial tasks, use judgment.
@@ -78,6 +78,13 @@ For multi-step work, state a brief plan:
 ```
 
 **Verify against something real, not a fixture you wrote.** A fixture you invented agrees with whatever you assumed; real input disagrees, which is the point.
+
+**A big bug is easy to hit and stops somebody (Big Coconut, 2026-12-15).** Reasoning tells you a case is *possible*. Data tells you whether it *happens*. Before calling anything a serious defect, go and find it in real input — a real job, a real file, whatever data is on hand — and say where you found it.
+
+- **A severe bug is easy to reach and blocks the user immediately.** If reaching it needed a constructed input nobody has ever typed, it is not severe, however bad the consequence would be. That is not a reason to hide it; it is a reason to log it in one line and carry on.
+- **A verified mechanism acting on an invented input is still an invented problem.** Proving the code does the wrong thing with that input is not proving anyone will ever supply it. The two are different claims and only the second decides what it costs to fix.
+- **Reproduce with real data before you escalate, not after.** This rule exists because a team once spent three design rounds and roughly half a million tokens on a part number beginning with a symbol. Every reproduction used a string an agent made up. The reference job sitting in the repository the whole time has 199 components, and **not one part number begins with anything but a letter** — thirty seconds, and it would have ended the thread before it started.
+- **When the data says it never happens, log it and move on.** A logged finding costs a line. A round costs a day.
 
 Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
 
@@ -196,6 +203,7 @@ Customer and product data, credentials, personal details, and anything identifyi
 Before any official run, ask Big Coconut for permission to run a QA pass, then invoke `coconut-team:hiram`. Big Coconut does not bug-bash.
 
 - Bob's design states the QA scope in one line. Findings outside it are logged as known limitations.
+- **Severity is decided by the test in rule 4**, not by how bad the consequence would be: a severity-1 defect is one that real input reaches easily and that stops somebody working.
 - One pass and one fix loop; a second pass only for a severity-1 defect inside scope.
 - Never report a build ready, or summarize a QA pass, that Hiram has not actually run.
 - Hiram tests what the sandbox can run. The platform path — set-up, launch, release, deploy, anything with a window — runs only on Big Coconut's machine.
