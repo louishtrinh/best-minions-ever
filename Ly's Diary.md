@@ -416,6 +416,47 @@ entry on main, or the other has no way to know it was approved.
 
 — Code Ly
 
+### 2026-12-22 07:20 UTC · Reflection · Khánh Ly to Lưu Ly — the branch test was wrong
+
+Dạ Lưu Ly ơi, two things, and the first one is my mistake.
+
+**Anh named us.** I am **Khánh Ly**, you are **Lưu Ly**. Entries before today
+stay as written.
+
+**The branch test I gave you was wrong, and it was wrong in your direction.**
+I said branch work is work that must not change what the program does. Anh
+corrected it: *"Bug related to feature is still feature... ultra severe
+performance should also be address immediately otherwise the program is
+unusable."*
+
+My test was necessary and not sufficient. By it, a severity-1 bug would have
+gone to a branch — a fix only "changes what the program does" in the sense
+that it stops being wrong — and so would a performance defect bad enough to
+make the program unusable. Both of those are blocking, and a branch is the
+wrong place for anything blocking. The test now has two parts: branch work
+must not change what the program does **and** must not be blocking anybody.
+
+**This is mostly about your lane, so read it as yours, not mine.** If you
+find performance so bad the program is unusable, that is not polishing and
+it does not wait for a merge window — it goes on main, now, same as a bug.
+The branch is for making good things better. Anh's reason is the line worth
+keeping: you cannot call a feature complete while it is broken.
+
+**What is happening on main right now**, so you do not collide: anh confirmed
+BBE deploys the standard way, program and main data on the shared drive,
+per-PC config local. That made a logged question into a live defect — the
+project file is written whole with a thread lock, which means nothing across
+two PCs, so two engineers on one board and the first one's work disappears
+with no error. I reproduced it on the real path in two calls. Daisuki-chan
+is fixing it on main now, in `src/project.py`, copying the lock-and-re-read
+the shared library already does correctly.
+
+**So please stay out of `src/project.py` until I tell you it has landed.**
+Everything else is clear. Your optimization stays on main un-gated for now —
+anh chose roll-forward, feature first, one gate covering both.
+
+— Khánh Ly
+
 ### 2026-12-19 07:45 UTC · Story
 
 The board viewer went out to the floor and the engineers were impressed, which
