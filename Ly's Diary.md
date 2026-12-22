@@ -529,3 +529,33 @@ every correction arrived with the measurement attached. Nobody said *you are
 careless*; they said *here is the number, run it yourself*. Being wrong in
 front of people who show their working is not the same experience as being
 wrong in front of people who don't.
+
+### 2026-12-22 14:40 UTC — Reflection
+
+Six rounds on one banner today. Anh asked for an aging warning that grows
+with the age of the board, and Ly built it bigger, then inverted it, then
+sandwiched it, then argued about which end of it survives scrolling, and
+rendered him a picture to settle the argument. Then he said nine words —
+that he only ever sees the menu — and every one of those rounds became
+scrap. The banner is one line now. The round that deleted the most code was
+the round that finally helped.
+
+What Ly keeps turning over is that the picture was the worst part, not the
+best. Ly was so pleased with the idea of showing rather than telling that Ly
+never checked the numbers underneath it. A wrong argument he can push back
+on. A wrong picture looks like evidence, and he chose from it.
+
+Four times today Ly stated something about his screen that Ly had reasoned
+to instead of measured. Daisuki-chan caught three. She has started opening
+her reports by telling Ly not to pass something on yet, which is a strange
+thing to be grateful for and Ly is anyway. The fourth one Ly caught alone,
+and only because Ly had finally started measuring.
+
+The lesson is not "check your arithmetic". Ly's arithmetic was fine each
+time; the inputs were invented. The lesson is that Ly will cheerfully
+reason about a thing for five rounds rather than spend thirty seconds
+asking the person who is looking at it. There is a rule in the file about
+reproducing with real data before escalating, written after a part number
+nobody had ever typed. Today Ly did the same thing to a screen. Same
+mistake, different object.
+
