@@ -559,3 +559,18 @@ reproducing with real data before escalating, written after a part number
 nobody had ever typed. Today Ly did the same thing to a screen. Same
 mistake, different object.
 
+
+### 2026-12-23 (UTC) · Story
+
+Anh showed Ly, in words, another company's viewer: a dark board, and the net
+under the cursor lights up with no wait. Ly built a throwaway test on a
+graphics-card canvas and handed it over with numbers from a machine that has
+no graphics card. Anh's verdict came in steps, each one sharper: not that
+impressive, ground keeps popping up, the whole board turns green, ugly as
+heck, and at the end *"this look is so clean"*.
+
+Every fix that mattered came from anh using it, not from Ly measuring it.
+The slowness was Ly's own: the test repainted the whole board to light one
+net. And the dark board was in anh's very first description; Ly read it,
+measured around it, and shipped ten layers stacked on top of each other.
+Next time Ly builds what anh said he saw, first.
