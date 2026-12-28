@@ -1,6 +1,6 @@
 {
   "name": "coconut-team",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A three-agent product team, coordinated by the main session. Bob directs design and approves merges, Daisuki-chan implements, Hiram runs QA and security. Amy is on ice. Ships the activity-log and drift-detection hooks the team depends on.",
   "author": {
     "name": "Big Coconut"

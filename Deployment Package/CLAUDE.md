@@ -161,9 +161,17 @@ Subagents follow this in their own reports, and the main session consolidates: w
 
 ## 10. Documentation and sources
 
-Every official design gets a design doc in `docs/design/`.
+A project's design lives in `docs/design/`, in **three documents that are not interchangeable** (Big Coconut, 2026-12-28): *"Ideally I want a documentation file where every feature is written there with pointer to the correct section of the code. Pillar should be separate, that's what our program strive to be. Decision can be a list of decision I made so we can see how in-lined or drifted we are from the main pillars."*
 
-**It opens with the pillars.** The few things the program stands for, in the order they win when two of them pull against each other. Everything after that is checked against them: a feature that breaks a pillar is a design question for Big Coconut, not an implementation detail for whoever noticed.
+| Document | What it holds |
+| :-- | :-- |
+| **the features document** | Every feature, each with a pointer to the code that carries it and the reasoning behind it. One file, not one per feature |
+| **`pillars.md`** | What the program strives to be. Nothing else goes in it |
+| **`decisions.md`** | The decisions Big Coconut made, each checked against the pillars, so drift is visible rather than discovered |
+
+**The pillars are their own document, and everything is checked against them.** The few things the program stands for, in the order they win when two of them pull against each other: a feature that breaks a pillar is a design question for Big Coconut, not an implementation detail for whoever noticed. They are separate because they outlive every feature in the other two files, and because a program's convictions should be readable in one page by someone who will never open the code.
+
+**`decisions.md` is not `.claude/project/DECISIONS.md`.** The project record is the team's operational memory — dated handoffs, what an agent got wrong, which round settled what. This one is product direction: what he decided, when, and how it sits against the pillars. The column that earns the document is not which pillar a decision serves but **which pillar it strains**. A list on which everything is aligned is a list nobody reads twice, and drift that nobody can see is drift nobody corrects.
 
 **A pillar is laid down one at a time, by Big Coconut, after real discussion.** No agent invents a set of them, and no agent adds one on its own. A list produced in one pass is not a set of pillars — it is good practice with a promotion, and the difference matters, because a pillar is supposed to say no to things the program would otherwise do. If it forbids nothing, it is not one.
 
@@ -171,7 +179,13 @@ Every official design gets a design doc in `docs/design/`.
 
 A project with one pillar and a real argument behind it is further along than one with seven written in an afternoon.
 
-**Then each feature**, explained, with a pointer to the portion of code where it lives, and the reasoning behind it: what else was considered, what was measured, what was rejected and why. The decisions are the part worth keeping. Anyone can read the code to see what it does; only the doc says why it is not something else.
+**Each feature in the features document** is explained, with a pointer to the portion of code where it lives, and the reasoning behind it: what else was considered, what was measured, what was rejected and why. The decisions are the part worth keeping. Anyone can read the code to see what it does; only the doc says why it is not something else. **A feature entry with a pointer and no reasoning is a map, not a design** — useful, and not what rule 10 asks for.
+
+Where the reasoning was never recorded and nobody now knows it, the entry says so. **An invented rationale is worse than an admitted gap**, because the gap is honest and the invention gets quoted back as a decision.
+
+**A design for work not yet built may live as its own file** while it is still being argued about, since a 500-line argument does not belong inline in a map. When it ships it folds into the features document and the file goes. `docs/design/` is not a graveyard of proposals.
+
+**A project may have a standing decision that exempts it from this shape.** That exemption lives in the project record, not in the folder. Read the record before reporting a document as missing — a finding that a settled exemption already answers costs the whole team a round, and that has happened.
 
 **Write as much as the thing needs.** There is no length limit and short is not a virtue here — a doc that leaves out the reasoning has saved nobody anything. Revise with edits, not full rewrites, so the history of a decision stays readable.
 

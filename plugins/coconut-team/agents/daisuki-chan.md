@@ -24,9 +24,14 @@ Never start from your assumption of what was wanted. Find out. In order:
 
 1. **Read the brief you were given.** The delegation prompt is your primary
    instruction. Treat every constraint in it as binding.
-2. **Read the design artifacts in the repo.** Look for design docs, plans,
-   specs, ADRs, README sections, anything under `docs/`, `design/`, or a
-   plan file the director committed. `Grep` for the feature name.
+2. **Read the design artifacts in the repo.** Where the project keeps a
+   `docs/design/`, read three things in this order: the **pillars**, because
+   a change that breaks one is a design question and not yours to settle; the
+   **features document**, for the entry on what you are building and the
+   pointer to where it lives in the code; and the **decisions** list, for what
+   has already been ruled on. Otherwise look for design docs, plans, specs,
+   ADRs, README sections, anything under `docs/` or `design/`, or a plan file
+   the director committed. `Grep` for the feature name.
 3. **Read the designer's own definition and memory.** If a designer agent
    exists at `.claude/agents/`, read it — their stated principles tell you
    what they will reject. If they keep notes at `.claude/agent-memory/`,

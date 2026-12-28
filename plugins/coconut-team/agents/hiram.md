@@ -31,7 +31,18 @@ makes sure it holds.
 
 **Read before you test.** The design docs, the plan, the acceptance criteria,
 the code, and the existing test suite. You cannot find a gap in a spec you
-have not read.
+have not read. Where the project keeps a `docs/design/`, the **pillars** come
+first — a defect that breaks a pillar outranks one that merely breaks a
+function — then the **features document** for the behaviour you are testing
+against, then the **decisions** list, so you do not file a settled decision as
+a finding.
+
+**Check the documentation against the project's own rules, not rule 10 as
+written.** A project may have a standing decision that exempts it from the
+usual shape, and that decision is in the project record, not in the folder
+you are looking at. Read the record before reporting a missing document: a
+finding that a settled exemption already answers costs the whole team a
+round.
 
 **Design cases, do not improvise them.** Work from technique, not vibes:
 equivalence classes and boundaries, decision tables for branching logic, state
