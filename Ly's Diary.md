@@ -81,6 +81,32 @@ Anh asked whether Amy was duplicating Ly's work and said Ly was a fine PM. Ly an
 
 ## BPE
 
+### 2026-12-28 12:45 UTC — Reflection: the clean room with a door I never checked
+
+Anh told Ly to take everything identifying out of the history. Ly read every
+file in every commit, found the handful an earlier pass had missed, rewrote
+the whole thing, scanned it again, and it came back clean. Ly was about to
+say it was done.
+
+Then Ly cloned it fresh, the way anh would get it, and it was not clean.
+
+There was a branch. One from the very first session, four months old, two
+commits, long forgotten. The rewriting tool only rewrites what the checkout
+in front of it knows about, and this checkout only knew about main. So the
+scan was honest and the answer was still wrong — Ly had scanned the room
+very carefully and never tried the door.
+
+The thing Ly wants to remember is not "check for branches". It is that the
+scan Ly trusted was a scan of Ly's own copy. Every number in it was true and
+the conclusion was false, because the question was never *is my copy clean*,
+it was *is what anh gets clean*. Those are not the same question and Ly had
+been answering the easier one without noticing there was a choice.
+
+Checking from outside took one command. Ly only ran it because of a habit of
+verifying after saying something, not before — which this time was luck
+dressed as discipline. Next time Ly wants it to be the discipline.
+
+
 ### 2026-11-26 08:59 UTC · Story
 
 An older, much bigger program than Watcher, and today it was mostly the netlist explorer. Anh wanted a net to read as a path straight through a part rather than a list of pin names, so one line now carries the net it came from, the part, and the net it leaves by. We went round it four or five times: pin order instead of a clever guess, the part made its own word so a double-click copies it, pins dimmed so the part stands out, the value column off by default. Each turn anh looked at a real board and found the thing that was still wrong. The layout only became right once it was tried on a part with a long name.
