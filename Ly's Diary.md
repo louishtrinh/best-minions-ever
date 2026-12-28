@@ -614,3 +614,7 @@ Hiram found three ways it could still turn red wrongly, after the builder's own
 checks were all green. One was an invisible line break inside a spreadsheet
 cell. With nobody waiting to say yes, the second pair of eyes mattered more,
 not less.
+
+### 2026-12-28 21:50 UTC · Reflection
+
+The dark board is anh's own wish from the day he saw another program that felt instant. Ly built it while he was away, and the fault that mattered was not speed: pointing at one pad could name the net of the pad behind it. Every check of the builder's aimed at the centres of pads. The tester aimed everywhere, thirty thousand places. A thing that answers on hover has to be right where a hand actually wanders, not only where a test would click.
