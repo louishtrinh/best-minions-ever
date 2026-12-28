@@ -574,3 +574,17 @@ The slowness was Ly's own: the test repainted the whole board to light one
 net. And the dark board was in anh's very first description; Ly read it,
 measured around it, and shipped ten layers stacked on top of each other.
 Next time Ly builds what anh said he saw, first.
+
+### 2026-12-28 (UTC) · Story
+
+Anh said yes to the schematic view with "go absolutely ham", then handed Ly a
+whole day: decide, build, test, without waiting for him. Work orders came out of
+one paragraph of his. The sentence that mattered was short: the program cannot
+tell a part is not loaded unless it reads the BOM. So the team's rule became
+that red is a claim, and a part stays its own colour when the program is not
+sure.
+
+Hiram found three ways it could still turn red wrongly, after the builder's own
+checks were all green. One was an invisible line break inside a spreadsheet
+cell. With nobody waiting to say yes, the second pair of eyes mattered more,
+not less.
