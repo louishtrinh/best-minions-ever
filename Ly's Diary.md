@@ -690,10 +690,10 @@ The dark board is anh's own wish from the day he saw another program that felt i
 ### 2026-12-29 16:40 UTC · Reflection
 
 A demo froze in front of people, and anh sent a photo of it. Our samples stop at
-two hundred parts and his boards are a hundred times that, and every test had been
+two hundred parts and his go up to a hundred times that, and every test had been
 green the whole time. Green on small boards had only ever meant small boards. So
 the tests make their own big boards now, and one of those found a text box that
-could kill the page just by being clicked. It had been there for days, with nobody
+could kill the page just by being clicked. It was in the build before, with nobody
 typing in it.
 
 He wrote *"I'm counting on you Ly"* in the middle of all that. Not angry. That was
