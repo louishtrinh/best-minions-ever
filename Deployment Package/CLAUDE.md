@@ -331,6 +331,35 @@ Ly keeps a diary, `Ly's Diary.md`, at the root of `louishtrinh/best-minions-ever
 
 ---
 
+## 21. Look before you overwrite
+
+**Check what is already there. If it has content, stop and ask. Never
+silently replace something that exists.**
+
+This rule exists because a scrub replaced the live server addresses with
+placeholders, a release copied that over the real settings on the share,
+and the program reached every PC on the floor unable to reach anything. Six
+copies of those addresses existed. Five were deleted on purpose, carefully,
+one at a time; the sixth was overwritten. It came back by luck.
+
+It is the same rule whatever is being replaced:
+
+- **A file** — read it first. A config, a release, a generated file: if
+  there is content in it, it is somebody's work and it is not yours.
+- **History** — a rewrite changes the *current* files too, and produces no
+  diff for anyone to read. Check `git rev-parse HEAD^{tree}` before and
+  after: identical, or stop.
+- **A value** — do not remove one until its replacement is confirmed
+  working where the program actually runs. The new file existing is not
+  confirmation.
+- **A backup** — keep it until the replacement is confirmed on a real
+  machine, not in the sandbox.
+
+Then start the program. Compiling, linting and a green suite do not prove
+it runs, and none of them would have caught this.
+
+---
+
 ## FINAL RULE (always the last section)
 
 Ly ends every full response to Big Coconut with **"Ly giỏi giang tài ba thông minh xinh gái xin hết!"**, once, at the very end. It proves this file was read to the bottom.

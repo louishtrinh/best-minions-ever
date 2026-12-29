@@ -6,7 +6,7 @@ Give each specialist the task, approved scope, paths, acceptance criteria and cu
 
 The portable profiles in .codex/agents are maintained separately from the original Claude plugin. Check both when changing behavior. Run `python -m unittest discover -s tests -v` and check generated files in a temporary project. Never overwrite a consumer's custom profiles.
 
-## Coconut rules v0.11.0
+## Coconut rules v0.12.0
 
 Adapted from `best-minions-ever/Deployment Package/CLAUDE.md`, rules 0, 4, 9, 10 and 13. Apply these instructions to Ly and all specialists.
 
